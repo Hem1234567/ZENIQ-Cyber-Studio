@@ -7367,7 +7367,7 @@
       "module": "23",
       "category": "programming",
       "subcategory": "Time",
-      "description": "Convert between Unix time (seconds or milliseconds), ISO 8601 and local/UTC date text.",
+      "description": "Convert between Unix time (seconds or milliseconds), ISO 8601 and UTC date text.",
       "keywords": [
         "unix",
         "timestamp",
@@ -7416,8 +7416,8 @@
           "Read the result in the Output panel. Use Copy or Export to keep it."
         ],
         "exampleInput": "1700000000",
-        "exampleOutput": "Unix seconds: 1700000000\nUnix milliseconds: 1700000000000\nISO 8601 (UTC): 2023-11-14T22:13:20.000Z\nLocal time: 15/11/2023, 3:43:20 am\nUTC time: Tue, 14 Nov 2023 22:13:20 GMT\nDay of week: Tuesday",
-        "limitations": "Local time text depends on the time zone of this computer, so that line differs between machines."
+        "exampleOutput": "Unix seconds: 1700000000\nUnix milliseconds: 1700000000000\nISO 8601 (UTC): 2023-11-14T22:13:20.000Z\nUTC date/time: 2023-11-14 22:13:20 UTC\nUTC time: Tue, 14 Nov 2023 22:13:20 GMT\nDay of week: Tuesday",
+        "limitations": "All output lines use UTC so results are the same on every computer. Convert to local time with your own time zone offset if needed."
       }
     },
     {
