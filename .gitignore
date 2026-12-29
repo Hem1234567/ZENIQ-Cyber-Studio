@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.vite/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.log
+tests/.examples.json
+tests/.fill.json
+.DS_Store
+Thumbs.db

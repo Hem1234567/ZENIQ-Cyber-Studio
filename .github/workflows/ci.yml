@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  web:
+    name: Typecheck, test and build (web app)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and registry tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Export tool registry and coverage
+        run: npm run registry:export
+      - name: Check registry export is up to date
+        run: git diff --exit-code docs/TOOL_REGISTRY.json docs/TOOL_COVERAGE.json || (echo "Run npm run registry:export and commit the result." && exit 1)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist/
+
+  tauri:
+    name: Tauri build check (Rust)
+    runs-on: windows-latest
+    needs: web
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci --no-audit --no-fund
+      - name: Cargo check
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+      - name: Cargo test
+        run: cargo test --manifest-path src-tauri/Cargo.toml

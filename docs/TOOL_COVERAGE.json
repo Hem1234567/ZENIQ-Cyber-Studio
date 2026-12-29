@@ -1,0 +1,381 @@
+{
+  "summary": {
+    "total": 174,
+    "verified": 156,
+    "unverified": 18,
+    "verifiedPercent": 89.7
+  },
+  "byModule": [
+    {
+      "module": "01",
+      "id": "universal-toolkit",
+      "name": "Universal Toolkit",
+      "total": 5,
+      "verified": 5,
+      "unverified": []
+    },
+    {
+      "module": "02",
+      "id": "esolangs",
+      "name": "Esoteric Languages",
+      "total": 4,
+      "verified": 4,
+      "unverified": []
+    },
+    {
+      "module": "03",
+      "id": "encoding",
+      "name": "Encoding & Decoding",
+      "total": 30,
+      "verified": 30,
+      "unverified": []
+    },
+    {
+      "module": "04",
+      "id": "classical-crypto",
+      "name": "Classical Cryptography",
+      "total": 9,
+      "verified": 9,
+      "unverified": []
+    },
+    {
+      "module": "05",
+      "id": "modern-crypto",
+      "name": "Modern Cryptography",
+      "total": 8,
+      "verified": 8,
+      "unverified": []
+    },
+    {
+      "module": "06",
+      "id": "image-stego",
+      "name": "Image Steganography",
+      "total": 5,
+      "verified": 2,
+      "unverified": [
+        "exif-read",
+        "qr-decode",
+        "image-lsb-extract"
+      ]
+    },
+    {
+      "module": "07",
+      "id": "audio-stego",
+      "name": "Audio Steganography",
+      "total": 4,
+      "verified": 4,
+      "unverified": []
+    },
+    {
+      "module": "08",
+      "id": "video-analysis",
+      "name": "Video Analysis",
+      "total": 3,
+      "verified": 2,
+      "unverified": [
+        "avi-inspect"
+      ]
+    },
+    {
+      "module": "09",
+      "id": "digital-forensics",
+      "name": "Digital Forensics",
+      "total": 7,
+      "verified": 7,
+      "unverified": []
+    },
+    {
+      "module": "10",
+      "id": "document-forensics",
+      "name": "Document Forensics",
+      "total": 6,
+      "verified": 6,
+      "unverified": []
+    },
+    {
+      "module": "11",
+      "id": "archives",
+      "name": "Archives & Compression",
+      "total": 4,
+      "verified": 4,
+      "unverified": []
+    },
+    {
+      "module": "12",
+      "id": "network-analysis",
+      "name": "Network & Packet Analysis",
+      "total": 7,
+      "verified": 6,
+      "unverified": [
+        "pcap-http-extract"
+      ]
+    },
+    {
+      "module": "13",
+      "id": "web-security",
+      "name": "Web & API Security",
+      "total": 7,
+      "verified": 7,
+      "unverified": []
+    },
+    {
+      "module": "14",
+      "id": "reverse-engineering",
+      "name": "Reverse Engineering",
+      "total": 6,
+      "verified": 2,
+      "unverified": [
+        "elf-analyze",
+        "macho-analyze",
+        "wasm-analyze",
+        "binary-entropy-map"
+      ]
+    },
+    {
+      "module": "15",
+      "id": "decompilers",
+      "name": "Language Decompilers",
+      "total": 4,
+      "verified": 2,
+      "unverified": [
+        "java-class-inspect",
+        "disassembler-text"
+      ]
+    },
+    {
+      "module": "16",
+      "id": "mobile-analysis",
+      "name": "Mobile App Analysis",
+      "total": 3,
+      "verified": 1,
+      "unverified": [
+        "apk-inspect",
+        "ipa-inspect"
+      ]
+    },
+    {
+      "module": "17",
+      "id": "osint",
+      "name": "OSINT & Verification",
+      "total": 7,
+      "verified": 7,
+      "unverified": []
+    },
+    {
+      "module": "18",
+      "id": "malware-analysis",
+      "name": "Malware Analysis",
+      "total": 3,
+      "verified": 3,
+      "unverified": []
+    },
+    {
+      "module": "19",
+      "id": "os-forensics",
+      "name": "OS Forensics",
+      "total": 3,
+      "verified": 3,
+      "unverified": []
+    },
+    {
+      "module": "20",
+      "id": "linux-utilities",
+      "name": "Linux Utilities",
+      "total": 6,
+      "verified": 6,
+      "unverified": []
+    },
+    {
+      "module": "21",
+      "id": "wireless-hardware",
+      "name": "Wireless & Hardware",
+      "total": 6,
+      "verified": 5,
+      "unverified": [
+        "signal-reference"
+      ]
+    },
+    {
+      "module": "22",
+      "id": "mathematics",
+      "name": "Mathematics & Puzzles",
+      "total": 6,
+      "verified": 6,
+      "unverified": []
+    },
+    {
+      "module": "23",
+      "id": "programming",
+      "name": "Programming Utilities",
+      "total": 8,
+      "verified": 7,
+      "unverified": [
+        "uuid-generate"
+      ]
+    },
+    {
+      "module": "24",
+      "id": "password-security",
+      "name": "Password Security",
+      "total": 5,
+      "verified": 2,
+      "unverified": [
+        "password-generate",
+        "passphrase-generate",
+        "pin-generate"
+      ]
+    },
+    {
+      "module": "25",
+      "id": "devsecops",
+      "name": "Cloud & DevSecOps",
+      "total": 5,
+      "verified": 5,
+      "unverified": []
+    },
+    {
+      "module": "26",
+      "id": "security-operations",
+      "name": "Security Operations",
+      "total": 4,
+      "verified": 4,
+      "unverified": []
+    },
+    {
+      "module": "27",
+      "id": "blockchain",
+      "name": "Blockchain Analysis",
+      "total": 5,
+      "verified": 5,
+      "unverified": []
+    },
+    {
+      "module": "28",
+      "id": "ctf-practice",
+      "name": "Practice & Education",
+      "total": 4,
+      "verified": 4,
+      "unverified": []
+    }
+  ],
+  "unverifiedTools": [
+    {
+      "id": "exif-read",
+      "name": "EXIF Metadata Reader",
+      "category": "image-stego",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "qr-decode",
+      "name": "QR Code Decoder",
+      "category": "image-stego",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "image-lsb-extract",
+      "name": "Image LSB Extractor",
+      "category": "image-stego",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "avi-inspect",
+      "name": "AVI Inspector",
+      "category": "video-analysis",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "pcap-http-extract",
+      "name": "PCAP HTTP Extractor",
+      "category": "network-analysis",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "elf-analyze",
+      "name": "ELF Analyzer (Linux binaries)",
+      "category": "reverse-engineering",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "macho-analyze",
+      "name": "Mach-O Analyzer (macOS)",
+      "category": "reverse-engineering",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "wasm-analyze",
+      "name": "WebAssembly Module Inspector",
+      "category": "reverse-engineering",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "binary-entropy-map",
+      "name": "File Entropy Map",
+      "category": "reverse-engineering",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "java-class-inspect",
+      "name": "Java Class File Inspector",
+      "category": "decompilers",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "disassembler-text",
+      "name": "Class / Binary Strings Preview",
+      "category": "decompilers",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "apk-inspect",
+      "name": "APK Package Inspector",
+      "category": "mobile-analysis",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "ipa-inspect",
+      "name": "IPA Package Inspector",
+      "category": "mobile-analysis",
+      "reason": "File-based tool. The parser library is tested, or the tool needs a real sample file for a browser run; no automated tool-level file test yet."
+    },
+    {
+      "id": "signal-reference",
+      "name": "Wireless & Hardware Reference",
+      "category": "wireless-hardware",
+      "reason": "Random or non-deterministic output (or no fixed example), so the example equality test does not apply."
+    },
+    {
+      "id": "uuid-generate",
+      "name": "UUID / ULID Generator",
+      "category": "programming",
+      "reason": "Random or non-deterministic output (or no fixed example), so the example equality test does not apply."
+    },
+    {
+      "id": "password-generate",
+      "name": "Password Generator",
+      "category": "password-security",
+      "reason": "Random or non-deterministic output (or no fixed example), so the example equality test does not apply."
+    },
+    {
+      "id": "passphrase-generate",
+      "name": "Passphrase Generator",
+      "category": "password-security",
+      "reason": "Random or non-deterministic output (or no fixed example), so the example equality test does not apply."
+    },
+    {
+      "id": "pin-generate",
+      "name": "PIN Generator",
+      "category": "password-security",
+      "reason": "Random or non-deterministic output (or no fixed example), so the example equality test does not apply."
+    }
+  ],
+  "testSuites": [
+    "tests/registry.test.ts",
+    "tests/core.test.ts",
+    "tests/ui.test.tsx"
+  ],
+  "notes": [
+    "verified = the documented-example test runs the tool example and compares the output, or a dedicated automated test covers the tool.",
+    "Browser-only tools (image canvas, QR) are marked implemented, not verified because jsdom has no canvas.",
+    "Tauri native build and Windows installers were not built in this environment (no Rust toolchain)."
+  ]
+}
