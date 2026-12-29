@@ -38,12 +38,19 @@ All notable changes to ZENIQ Cyber Studio are recorded here. Format follows Keep
   - Practice: 8 CTF challenges, decode advisor, cheat sheet, topic index.
 - UI: dark default theme (`#000000` / emerald `#10b981`), light and system themes, accent presets, font size, density, reduced motion, high contrast; sidebar with Settings at the bottom; tabs; command palette (`Ctrl+K`); Tool Manager with enable/disable; favorites; history; privacy mode; Export (text/bytes); categorized errors with fix hints.
 - Tauri 2 scaffold under `src-tauri/` with strict CSP and minimal capability, plus generated icons.
-- GitHub Actions: `ci.yml` (typecheck, tests, build, registry check), `release.yml` (Windows NSIS/MSI build, CycloneDX SBOM, SHA256SUMS.txt).
+- GitHub Actions: `ci.yml` (typecheck, tests, build, registry check) and `build-apps.yml` (Windows NSIS/MSI installers and Android APK on every push to `main`, manual dispatch, and release attachment on `v*` tags). Android build uses JDK 21, Android SDK, NDK r27d, Rust Android targets, `tauri android init`, and a signing patch script (`scripts/patch-android-signing.mjs`).
+- Timestamp Converter output now uses UTC on every line so results are identical on all machines and time zones.
 - Documentation: README, ARCHITECTURE, SECURITY, DEVELOPMENT_PLAN, TEST_REPORT, TOOL_REGISTRY.json, TOOL_COVERAGE.json, THIRD_PARTY_NOTICES.md.
 - Tests: 177 tests in Vitest (registry integrity, documented examples, codec/cipher/math/crypto vectors, synthetic file samples, React UI smoke tests).
 
+### Verified on GitHub Actions
+
+- `Build Windows and Android apps` workflow (run on commit `fa92a2f`): Windows job passed and produced NSIS setup `.exe`, `.msi` and `SHA256SUMS-windows.txt`; Android job passed and produced a signed universal release APK (arm64-v8a + armeabi-v7a) and `SHA256SUMS-android.txt`.
+- `CI (web checks)` workflow passed on the latest commit.
+
 ### Not verified in this release
 
-- Tauri native build, NSIS/MSI installers and Cargo tests were not executed (no Rust toolchain in the authoring environment).
+- Local Tauri native build and Cargo tests were not run (no Rust toolchain on the authoring machine); the builds were verified only on GitHub Actions runners.
+- Android APK was not installed or opened on a real Android phone or emulator, and the Windows installer was not installed on a Windows machine during this work.
 - Browser-canvas tools (QR decode, image LSB) and tools needing real sample files (EXIF, APK/IPA, ELF/Mach-O/WASM, Java class, AVI, PCAP HTTP) are labeled "Implemented, not verified".
 - No Python modules are included in this release (the earlier plan mentioned Python; all tools are TypeScript/WASM).

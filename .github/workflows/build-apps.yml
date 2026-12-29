@@ -105,14 +105,19 @@ jobs:
         run: npx tauri android init --ci
       - name: Configure Android release signing
         env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 || '' }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'zeniq-ci-keystore' }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'zeniq' }}
         run: |
           set -euo pipefail
           KS="$RUNNER_TEMP/zeniq-upload.jks"
-          keytool -genkeypair -v -keystore "$KS" -keyalg RSA -keysize 2048 -validity 10000 \
-            -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
-            -dname "CN=ZENIQ Cyber Studio, OU=ZENIQ, O=ZENIQ, L=Local, S=Local, C=IN"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS"
+          else
+            keytool -genkeypair -v -keystore "$KS" -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
+              -dname "CN=ZENIQ Cyber Studio, OU=ZENIQ, O=ZENIQ, L=Local, S=Local, C=IN"
+          fi
           cd src-tauri/gen/android
           printf 'keyAlias=%s\npassword=%s\nstoreFile=%s\n' "$KEY_ALIAS" "$KEYSTORE_PASSWORD" "$KS" > keystore.properties
           cd "$GITHUB_WORKSPACE"

@@ -74,11 +74,13 @@ Totals after `npm run registry:export`: **174 tools, 156 verified (89.7%), 18 im
 
 | Item | Status | Note |
 | --- | --- | --- |
-| Tauri 2 scaffold (config, Rust entry, capability, icons, CSP) | PARTIAL | written, not compiled |
-| NSIS/MSI installers | NOT DONE | requires Rust + Tauri build (not available here) |
-| Cargo tests | NOT DONE | no Rust toolchain |
-| GitHub Actions CI (web checks) | DONE | workflow file included; not run on a runner here |
-| GitHub Actions release (NSIS/MSI, SBOM, SHA256SUMS) | PARTIAL | workflow file included; not triggered here |
+| Tauri 2 scaffold (config, Rust entry, capability, icons, CSP) | DONE | compiled and bundled on GitHub Actions runners |
+| Windows installers (NSIS setup.exe + MSI) | DONE | produced by workflow run on commit `fa92a2f`; artifact `zeniq-cyber-studio-windows` |
+| Android APK (arm64-v8a + armeabi-v7a, release, signed) | DONE | produced by workflow run on commit `fa92a2f`; artifact `zeniq-cyber-studio-android` |
+| Cargo tests | NOT DONE | no Rust tests written; native shell has no custom Rust code |
+| GitHub Actions CI (web checks) | DONE | `CI (web checks)` passed on GitHub |
+| GitHub Actions app builds (`build-apps.yml`) | DONE | Windows + Android jobs passed; artifacts uploaded |
+| Install APK on a phone / installer on Windows | NOT DONE | artifacts not downloaded and installed during this work |
 | Python modules and pytest | NOT DONE | not included in v1.0.0 (tools are TypeScript/WASM) |
 
 ## Phase 5 - Documentation and release records

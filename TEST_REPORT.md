@@ -43,13 +43,24 @@ Date: 2026-12-29 (UTC). Environment: Windows, Git Bash, Node v24.20.0, npm 12.2.
 - Privacy mode blocks history writes; off mode allows them.
 - Favorites toggle works.
 
+## GitHub Actions builds (verified)
+
+Workflow `Build Windows and Android apps` (`.github/workflows/build-apps.yml`), run `52485931124` on commit `fa92a2f`:
+
+| Job | Result | Produced |
+| --- | --- | --- |
+| Windows app (NSIS + MSI installers), `windows-latest` | PASS | Artifact `zeniq-cyber-studio-windows` (3,177,183 bytes): NSIS setup `.exe`, `.msi`, `SHA256SUMS-windows.txt` |
+| Android app (APK), `ubuntu-latest` | PASS | Artifact `zeniq-cyber-studio-android` (9,283,774 bytes): `ZENIQ-Cyber-Studio-1.0.0-android.apk` (9,071,920 bytes, release, signed with CI keystore, arm64-v8a + armeabi-v7a), `app-universal-release.apk`, `SHA256SUMS-android.txt` |
+
+First CI attempt failed because Timestamp Converter printed local time (different on the Ubuntu runner). Output now uses UTC only; tests pass under `TZ=America/New_York` and `TZ=Asia/Kolkata` and on the runner.
+
 ## Not verified (honest gaps)
 
 | Area | Status | Reason |
 | --- | --- | --- |
-| Tauri native build (`cargo check`, `cargo test`, `tauri build`) | NOT RUN | Rust/Cargo not installed in this environment |
-| NSIS and MSI installers | NOT RUN | Needs the Tauri build; workflow `release.yml` is provided but not executed |
-| Cargo tests | NOT RUN | No Rust code beyond the shell entry point |
+| Local Tauri build and Cargo tests | NOT RUN locally | Rust/Cargo not installed on the authoring machine; builds passed only on GitHub Actions runners |
+| Installing the Windows installer on a Windows PC | NOT RUN | Artifact produced by CI; not downloaded and installed during this work |
+| Installing and opening the APK on an Android phone or emulator | NOT RUN | Artifact produced by CI; not installed during this work |
 | Browser canvas tools: QR decode, image LSB extract | Implemented, not verified | jsdom has no canvas/Image decoding |
 | EXIF reader | Implemented, not verified | No real EXIF sample in the test suite |
 | ELF, Mach-O, WebAssembly, Java class, AVI, APK, IPA, PCAP HTTP extract | Implemented, not verified at tool level | Parsers exist; no synthetic end-to-end tool test or sample file |

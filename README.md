@@ -37,13 +37,17 @@ Open the app, press `Ctrl+K`, type a tool name, paste input or choose a file, an
 
 See [SECURITY.md](SECURITY.md).
 
-## Build and installers
+## Build and installers (Windows app + Android app via GitHub Actions)
 
-- **Web app** (verified in this environment): `npm run build` → `dist/`.
-- **Native Windows app** (scaffolded, not built here): `src-tauri/` contains the Tauri 2 configuration, Rust entry point, capability file and icons. Build on a machine with Rust 1.77+ and Tauri CLI: `npm run tauri build` (after `npm install -D @tauri-apps/cli` and `cargo install tauri-cli --version "^2"`).
-- **CI**: `.github/workflows/ci.yml` runs typecheck, tests, build and registry export check. `.github/workflows/release.yml` builds NSIS and MSI installers on Windows, creates a CycloneDX SBOM and `SHA256SUMS.txt`.
+- **Web app**: `npm run build` → `dist/`. Also checked by `.github/workflows/ci.yml` on every push and pull request.
+- **Windows app and Android app**: `.github/workflows/build-apps.yml` runs on every push to `main`, on tags `v*` and on manual dispatch. It has two jobs:
+  - **Windows app (NSIS + MSI)**: builds with `npm run tauri build -- --bundles nsis,msi` on `windows-latest`. Artifact: `zeniq-cyber-studio-windows` (setup `.exe`, `.msi`, `SHA256SUMS-windows.txt`).
+  - **Android app (APK)**: sets up JDK 21, Android SDK, NDK r27d and Rust Android targets, creates the Android project with `tauri android init --ci`, configures release signing, and runs `tauri android build --apk --target aarch64 --target armv7`. Artifact: `zeniq-cyber-studio-android` (`ZENIQ-Cyber-Studio-1.0.0-android.apk`, `app-universal-release.apk`, `SHA256SUMS-android.txt`).
+- **Download**: open the repository **Actions** tab, select the latest **Build Windows and Android apps** run, and download the two artifacts at the bottom of the run page.
+- **Releases**: push a tag like `v1.0.0` (`git tag v1.0.0 && git push origin v1.0.0`) and the same workflow attaches the Windows installers and Android APK to a GitHub Release.
+- **Android signing**: if repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS` are not set, CI creates a temporary keystore for each run (the APK installs normally, but a newer build needs the old app uninstalled first). Add those secrets to keep one stable signing key.
 
-> **Honest status:** this development environment had no Rust toolchain (`cargo`/`rustc` absent). The Tauri native build, NSIS/MSI installers, Cargo tests and launcher were **not executed**. The React/Vite web application was typechecked, tested and built.
+**Verified on GitHub Actions:** run for commit `fa92a2f` passed: Windows job produced NSIS and MSI bundles, Android job produced a signed release APK (`ZENIQ-Cyber-Studio-1.0.0-android.apk`, about 9 MB). The local machine has no Rust toolchain, so local `tauri build` was not run.
 
 ## Documentation
 
