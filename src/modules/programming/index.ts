@@ -161,13 +161,13 @@ export const programmingTools: ToolDef[] = [
       const sec = Math.floor(d.getTime() / 1000);
       const p = (n: number) => String(n).padStart(2, '0');
       const utc = `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())} UTC`;
-      return { output: `Unix seconds: ${sec}\nUnix milliseconds: ${d.getTime()}\nISO 8601 (UTC): ${d.toISOString()}\nUTC date/time: ${utc}\nUTC time: ${d.toUTCString()}\nDay of week: ${d.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}\nNote: local time on this computer is ${d.toLocaleString()} (depends on time zone; not shown above so output is the same on every machine).` };
+      return { output: `Unix seconds: ${sec}\nUnix milliseconds: ${d.getTime()}\nISO 8601 (UTC): ${d.toISOString()}\nUTC date/time: ${utc}\nUTC time: ${d.toUTCString()}\nDay of week: ${d.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}` };
     },
     what: 'Converts Unix epoch values and date strings in both directions.',
     when: 'You read timestamps in logs and need readable dates.',
     exampleInput: '1700000000',
-    exampleOutput: 'Unix seconds: 1700000000\nUnix milliseconds: 1700000000000\nISO 8601 (UTC): 2023-11-14T22:13:20.000Z\nUTC date/time: 2023-11-14 22:13:20 UTC\nUTC time: Tue, 14 Nov 2023 22:13:20 GMT\nDay of week: Tuesday\nNote: local time on this computer is 15/11/2023, 3:43:20 am (depends on time zone; not shown above so output is the same on every machine).',
-    limitations: 'The last line shows local time and depends on the time zone of this computer. All lines above it use UTC.',
+    exampleOutput: 'Unix seconds: 1700000000\nUnix milliseconds: 1700000000000\nISO 8601 (UTC): 2023-11-14T22:13:20.000Z\nUTC date/time: 2023-11-14 22:13:20 UTC\nUTC time: Tue, 14 Nov 2023 22:13:20 GMT\nDay of week: Tuesday',
+    limitations: 'All output lines use UTC so results are the same on every computer. Convert to local time with your own time zone offset if needed.',
   }),
   textTool({
     id: 'uuid-generate', name: 'UUID / ULID Generator', category: 'programming', subcategory: 'Identifiers',
