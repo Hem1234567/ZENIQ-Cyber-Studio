@@ -145,7 +145,7 @@ export const programmingTools: ToolDef[] = [
   textTool({
     id: 'timestamp-convert', name: 'Timestamp Converter', category: 'programming', subcategory: 'Time',
     keywords: ['unix', 'timestamp', 'epoch', 'date', 'iso8601'],
-    description: 'Convert between Unix time (seconds or milliseconds), ISO 8601 and local/UTC date text.',
+    description: 'Convert between Unix time (seconds or milliseconds), ISO 8601 and UTC date text.',
     params: [pSel('unit', 'For numeric input', 'auto', [{ value: 'auto', label: 'Auto (10 digits = s, 13 digits = ms)' }, { value: 's', label: 'Seconds' }, { value: 'ms', label: 'Milliseconds' }])],
     run: (ctx) => {
       const s = requireText(ctx).trim();
@@ -159,13 +159,15 @@ export const programmingTools: ToolDef[] = [
         if (isNaN(d.getTime())) throw new ToolError('Input is not a valid Unix time or date.', 'Invalid input', 'Use a Unix timestamp, an ISO date like 2026-01-31T12:00:00Z, or a readable date.');
       }
       const sec = Math.floor(d.getTime() / 1000);
-      return { output: `Unix seconds: ${sec}\nUnix milliseconds: ${d.getTime()}\nISO 8601 (UTC): ${d.toISOString()}\nLocal time: ${d.toLocaleString()}\nUTC time: ${d.toUTCString()}\nDay of week: ${d.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}` };
+      const p = (n: number) => String(n).padStart(2, '0');
+      const utc = `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())} UTC`;
+      return { output: `Unix seconds: ${sec}\nUnix milliseconds: ${d.getTime()}\nISO 8601 (UTC): ${d.toISOString()}\nUTC date/time: ${utc}\nUTC time: ${d.toUTCString()}\nDay of week: ${d.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}\nNote: local time on this computer is ${d.toLocaleString()} (depends on time zone; not shown above so output is the same on every machine).` };
     },
     what: 'Converts Unix epoch values and date strings in both directions.',
     when: 'You read timestamps in logs and need readable dates.',
     exampleInput: '1700000000',
-    exampleOutput: 'Unix seconds: 1700000000\nUnix milliseconds: 1700000000000\nISO 8601 (UTC): 2023-11-14T22:13:20.000Z\nLocal time: 15/11/2023, 3:43:20 am\nUTC time: Tue, 14 Nov 2023 22:13:20 GMT\nDay of week: Tuesday',
-    limitations: 'Local time text depends on the time zone of this computer, so that line differs between machines.',
+    exampleOutput: 'Unix seconds: 1700000000\nUnix milliseconds: 1700000000000\nISO 8601 (UTC): 2023-11-14T22:13:20.000Z\nUTC date/time: 2023-11-14 22:13:20 UTC\nUTC time: Tue, 14 Nov 2023 22:13:20 GMT\nDay of week: Tuesday\nNote: local time on this computer is 15/11/2023, 3:43:20 am (depends on time zone; not shown above so output is the same on every machine).',
+    limitations: 'The last line shows local time and depends on the time zone of this computer. All lines above it use UTC.',
   }),
   textTool({
     id: 'uuid-generate', name: 'UUID / ULID Generator', category: 'programming', subcategory: 'Identifiers',

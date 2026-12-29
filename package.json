@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "registry:export": "vite-node scripts/export-registry.ts"
+    "registry:export": "vite-node scripts/export-registry.ts",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
+    "@tauri-apps/cli": "^2.13.1",
     "@testing-library/react": "^16.2.0",
     "@types/node": "^22.10.7",
     "@types/react": "^18.3.18",

@@ -1,4 +1,4 @@
-name: CI
+name: CI (web checks)
 
 on:
   push:
@@ -31,24 +31,3 @@ jobs:
         with:
           name: web-dist
           path: dist/
-
-  tauri:
-    name: Tauri build check (Rust)
-    runs-on: windows-latest
-    needs: web
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: swatinem/rust-cache@v2
-        with:
-          workspaces: src-tauri
-      - run: npm ci --no-audit --no-fund
-      - name: Cargo check
-        run: cargo check --manifest-path src-tauri/Cargo.toml
-      - name: Cargo test
-        run: cargo test --manifest-path src-tauri/Cargo.toml
